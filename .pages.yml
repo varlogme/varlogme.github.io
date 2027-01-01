@@ -1,0 +1,28 @@
+# Pages CMS 설정 (https://app.pagescms.org)
+media:
+  input: assets/img
+  output: /assets/img
+
+settings:
+  content:
+    merge: true # 아래에 없는 항목(pin, image 등)도 저장할 때 지우지 않기
+
+content:
+  - name: posts
+    label: 블로그 글
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{fields.slug}.md'
+    fields:
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: slug, label: 영문 주소, type: string, required: true }
+      - name: date
+        label: 작성일
+        type: date
+        options:
+          time: true
+          timezone: Asia/Seoul
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - { name: categories, label: 카테고리(최대 2개), type: string, list: true }
+      - { name: tags, label: 태그(영문은 소문자), type: string, list: true }
+      - { name: body, label: 본문, type: rich-text }
